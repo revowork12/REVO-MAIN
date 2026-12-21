@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out;
+}
+
+@keyframes slide-down {
+  0% {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    max-height: 1000px;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideDown {
+  animation: slide-down 0.3s ease-out;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+@layer base {
+  :root {
+    /* Brand theme tokens — RESTAURANT */
+    --theme-primary: #566B30;
+    --theme-secondary: #F8FCEE;
+    --theme-accent: #000000;
+
+    /* Surface background tokens */
+    --surface-customer-start: #4A5E28;
+    --surface-customer-mid: #566B30;
+    --surface-customer-end: #6B8240;
+    --surface-admin: #0f172a;
+    --surface-default: #4A5E28; /* Default olive to match RESTAURANT theme */
+
+    /* Grid overlay tokens */
+    --grid-size: 50px;
+    --grid-line: rgba(255, 255, 255, 0.03);
+    --grid-thickness: 1px;
+    --grid-opacity: 1;
+  }
+
+  html {
+    font-family: Montserrat, system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    /* Default body background to avoid white flashes */
+    background: var(--surface-default);
+    /* Safe area inset styling for mobile devices */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Ensure safe area insets use dark teal background */
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: env(safe-area-inset-bottom);
+      background-color: #4A5E28; /* RESTAURANT olive for safe area */
+      z-index: 9999;
+      pointer-events: none;
+    }
+  }
+
+  /* Smooth scrolling for all scrollable elements */
+  * {
+    scroll-behavior: smooth;
+  }
+
+  /* Smoother transitions for all elements */
+  * {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer components {
+  /* Reusable app surfaces */
+  .app-surface-customer {
+    background-attachment: fixed;
+  }
+
+  .app-surface-admin {
+    background: var(--surface-admin);
+    background-attachment: fixed;
+  }
+
+  .app-surface-default {
+    background: var(--surface-default);
+    background-attachment: fixed;
+  }
+
+  /* Reusable grid overlay (used on customer surfaces)
+     Matches REVOXZECHAI style: 3px lines, 65px cells, ~0.4 opacity (via vars). */
+  .app-grid-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid-line) var(--grid-thickness, 1px), transparent var(--grid-thickness, 1px)),
+      linear-gradient(90deg, var(--grid-line) var(--grid-thickness, 1px), transparent var(--grid-thickness, 1px));
+    background-size: var(--grid-size) var(--grid-size);
+    opacity: var(--grid-opacity, 1);
+    z-index: 0;
+  }
+
+  /* Theme utility classes (replace inline <style jsx> duplication) */
+  .theme-bg-primary {
+    background-color: var(--theme-primary);
+  }
+  .theme-bg-secondary {
+    background-color: var(--theme-secondary);
+  }
+  .theme-bg-accent {
+    background-color: var(--theme-accent);
+  }
+
+  .theme-text-primary {
+    color: var(--theme-primary);
+  }
+  .theme-text-secondary {
+    color: var(--theme-secondary);
+  }
+  .theme-text-accent {
+    color: var(--theme-accent);
+  }
+
+  /* Common opacity variants used in customer UI */
+  .theme-text-secondary-80 {
+    color: color-mix(in srgb, var(--theme-secondary) 80%, transparent);
+  }
+
+  .theme-bg-primary-10 {
+    background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);
+  }
+
+  .theme-bg-secondary-10 {
+    background-color: color-mix(in srgb, var(--theme-secondary) 10%, transparent);
+  }
+  .theme-bg-secondary-30 {
+    background-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);
+  }
+  .theme-bg-secondary-50 {
+    background-color: color-mix(in srgb, var(--theme-secondary) 50%, transparent);
+  }
+  .theme-bg-secondary-70 {
+    background-color: color-mix(in srgb, var(--theme-secondary) 70%, transparent);
+  }
+
+  .theme-bg-secondary-hover:hover {
+    background-color: color-mix(in srgb, var(--theme-secondary) 90%, transparent);
+  }
+
+  .theme-bg-accent-hover:hover {
+    background-color: color-mix(in srgb, var(--theme-accent) 90%, transparent);
+  }
+
+  .theme-bg-accent-active:active {
+    background-color: color-mix(in srgb, var(--theme-accent) 80%, transparent);
+  }
+
+  .theme-border-secondary-20 {
+    border-color: color-mix(in srgb, var(--theme-secondary) 20%, transparent);
+  }
+
+  .theme-border-secondary-30 {
+    border-color: color-mix(in srgb, var(--theme-secondary) 30%, transparent);
+  }
+}

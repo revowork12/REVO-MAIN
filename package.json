@@ -1,0 +1,45 @@
+{
+  "name": "revoxcaffenio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "deploy": "bash deploy.sh",
+    "deploy:vercel": "vercel --prod",
+    "deploy:netlify": "netlify deploy --prod --dir=.next",
+    "docker:build": "docker build -t revoxegg-cafe .",
+    "docker:run": "docker run -p 3000:3000 revoxegg-cafe",
+    "postbuild": "echo '✅ Build complete! Ready for deployment'",
+    "check-env": "node -e \"console.log('Environment check:', {url: !!process.env.NEXT_PUBLIC_SUPABASE_URL, key: !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY})\"",
+    "quick-deploy": "node quick-deploy.js"
+  },
+  "dependencies": {
+    "@supabase/auth-helpers-nextjs": "^0.15.0",
+    "@supabase/auth-helpers-react": "^0.15.0",
+    "@supabase/ssr": "^0.8.0",
+    "@supabase/supabase-js": "^2.107.0",
+    "dotenv": "^17.2.3",
+    "jspdf": "^4.0.0",
+    "lucide-react": "^0.562.0",
+    "next": "^16.0.7",
+    "ogl": "^1.0.11",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "source-map-js": "^1.2.1",
+    "styled-jsx": "^5.1.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "autoprefixer": "^10.0.1",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "^16.0.8",
+    "postcss": "^8",
+    "tailwindcss": "^3.3.0",
+    "typescript": "^5"
+  }
+}
